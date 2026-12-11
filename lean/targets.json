@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-182702-A16C-TwoProbeCalibrationForSquareQutritChannels",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Fix $0<\\alpha<1$ and $0<\\beta\\le 1$. For a real qutrit-to-qutrit channel, the least number of fixed maximally imaginary pure probes whose freezing guarantees freezing on every maximally imaginary pure input is two. In the reference basis $e_1,e_2,e_3$, the following pair suffices.\n$$v_\\pm=\\frac{e_1\\pm e_3}{\\sqrt{2}},\\qquad\n\\psi_\\pm=\\frac{e_2+i v_\\pm}{\\sqrt{2}}.$$\nEvery real channel that freezes both of these probes is conjugation by a real orthogonal matrix. For every single maximally imaginary pure probe, there is a real qutrit-to-qutrit channel that freezes it and loses the maximum on another maximally imaginary pure input.",
+          "title": "Two probes for maximal imaginarity freezing in square qutrit channels",
+          "value": "The result determines the minimum number of fixed probes, gives an explicit sufficient pair, and identifies the channels passing that pair as real orthogonal conjugations."
+        },
+        "zh": {
+          "statement": "固定 $0<\\alpha<1$ 与 $0<\\beta\\le 1$。对从三能级系统到同维系统的任意实量子信道，预先选定一族最大虚性纯态探针。若这族探针的冻结足以保证所有最大虚性纯态都冻结，则探针至少需要两个。在参考基 $e_1,e_2,e_3$ 下，以下一对探针即可判定。\n$$v_\\pm=\\frac{e_1\\pm e_3}{\\sqrt{2}},\\qquad\n\\psi_\\pm=\\frac{e_2+i v_\\pm}{\\sqrt{2}}.$$\n任何冻结这两个探针的实信道都由一个实正交矩阵给出共轭作用。对任意单个最大虚性纯态探针，都存在一个冻结该探针却使另一最大虚性纯态失去最大值的方形实三能级信道。",
+          "title": "方形三能级信道的最大虚性冻结双探针判定",
+          "value": "该结果确定了预先选定的探针的最小数量，给出一对具体的充分探针，并证明通过这两个探针的信道都是实正交共轭。"
+        }
+      },
+      "source": {
+        "authors": [
+          "lexa-ms (Trureturing)"
+        ],
+        "locator": "Trureturing finite-calibration note, opening question on line sixteen and subsection Two probes for square qutrit channels on lines thirty-nine through forty-seven. Formalization request 1986, subsection Exact two-probe calibration for real qutrit-to-qutrit channels.",
+        "path": "README.md",
+        "prior_credit": "Trureturing contributor lexa-ms authored the first fixed repository note that records the finite-calibration question and the square-qutrit proof. The fixed issue body records the team's written proof. Tong, Zheng, Wu and Wu supply the conjugate-divergence definition and the qubit and X-state freezing background.",
+        "revision": "d6a9aac0ececbd37005b1d3b7f058067a00bbca7",
+        "sha256": "8bc1fa11302ca905fa33339514e3ce78c9fb92afb273ec8fff3f1d5e4caf22b1"
+      },
+      "state": "preparing",
+      "target_digest": "679ff1080649090bf42e2c5a65a282bc4196e5dde69523858f514389a23929aa"
+    }
+  }
 }
