@@ -24,6 +24,30 @@
           "value": "该结果确定了预先选定的探针的最小数量，给出一对具体的充分探针，并证明通过这两个探针的信道都是实正交共轭。"
         }
       },
+      "review": {
+        "boundary_cases": "The support interpretation includes singular states and mixed outputs, as well as beta equal to one. Identity normalization excludes an empty Kraus family. A witness against any single probe also defeats empty testing, so sufficiency of the specified pair gives the exact minimum.",
+        "correspondence": {
+          "conclusion": "Both specified inputs are pure maximizers. Freezing them forces freezing of each pure maximizer and real orthogonal conjugation on the whole complex matrix algebra. Every single pure maximizer has a two operator counterexample channel and a pure maximizer whose output fails the test.",
+          "correspondence": "Positive spectral powers preserve support and the nonnegative overlap trace vanishes exactly for orthogonal supports. The output support is the span of the Kraus images. Orthogonality to its conjugate span gives the target's bilinear equations for all ordered Kraus pairs, independent of the admissible parameter choice.",
+          "definitions": "The conjugate measure uses entrywise conjugation in the real reference basis and the spectral powers in the paper's second equation. The target expresses maximizers by support orthogonality, normalized isotropic vectors and bilinear Kraus overlaps.",
+          "hypotheses": "The two parameter ranges include the upper endpoint for beta and exclude the endpoints for alpha and zero for beta. The channel is a finite real Kraus family with identity normalization on three dimensional input and output. The sufficiency implication assumes that both fixed inputs freeze.",
+          "reviewer": "site-review-2J7ZghCW_XXisYY-j-EdwWGeH6wIrrduPI00WefdnBQ",
+          "scope": "The target is the separately stated square qutrit calibration problem in the Trureturing request and note. The larger output formula, the general Kraus classification and the correction of the paper's X state claims have distinct scopes.",
+          "source_statement": "The opening of the introducing note asks for the least number of pure maximizers that certify preservation. Its square qutrit subsection and the exact subsection of formalization request number 1986 specify the two probes, the orthogonal conclusion, and failure of every single probe."
+        },
+        "dependencies": "The paper supplies the measure and the real channel convention. The note and request supply the support criterion and the written calibration result. The target uses finite sums and elementary matrix and complex number operations from Mathlib.",
+        "domains": "The input vectors have three complex coordinates. The Kraus factors are real three by three matrices. The sufficiency assertion ranges over all finite indexed families and the lower bound uses two Kraus operators. The orthogonal conclusion holds for every complex three by three matrix.",
+        "evidence": {
+          "audit_sha256": "56db1467405c702a40af0b6f6e5dafe03ff68471ffaff3c8893951d7166d4f05",
+          "owner_pull_request": 1,
+          "proposal_sha256": "360df685617a89fd4beefb3f769f59a267ca9cf138a76a686e12765ba3dd9a3a"
+        },
+        "nonvacuity": "The two vectors are distinct normalized isotropic probes. The identity channel freezes both. The single probe counterexample uses the two complementary real projections onto the real plane of the probe and its perpendicular line.",
+        "preparer": "site-publication-d6a9aac0ececbd37005b1d3b7f058067a00bbca7",
+        "reviewer": "site-review-2J7ZghCW_XXisYY-j-EdwWGeH6wIrrduPI00WefdnBQ",
+        "source_sha256": "8bc1fa11302ca905fa33339514e3ce78c9fb92afb273ec8fff3f1d5e4caf22b1",
+        "target_digest": "679ff1080649090bf42e2c5a65a282bc4196e5dde69523858f514389a23929aa"
+      },
       "source": {
         "authors": [
           "lexa-ms (Trureturing)"
@@ -34,7 +58,7 @@
         "revision": "d6a9aac0ececbd37005b1d3b7f058067a00bbca7",
         "sha256": "8bc1fa11302ca905fa33339514e3ce78c9fb92afb273ec8fff3f1d5e4caf22b1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "679ff1080649090bf42e2c5a65a282bc4196e5dde69523858f514389a23929aa"
     }
   }

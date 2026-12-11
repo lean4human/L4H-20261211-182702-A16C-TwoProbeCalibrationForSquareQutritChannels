@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty family gives zero instead of the three dimensional identity. Families containing zero or repeated Kraus matrices are covered whenever they satisfy normalization.",
+      "clause": "real-channel",
+      "conclusion": "The normalization restricts the calibration to real trace preserving channels with three dimensional input and output, as in the square case of the note.",
+      "definitions": "Lean takes square real matrices of size three, with conjugate transpose equal to transpose on the real factors. A sum of their conjugation maps gives a completely positive map.",
+      "dependencies": "The paper's second section gives the real Kraus convention. The note fixes both dimensions at three for its two probe subsection.",
+      "hypotheses": "The sum of transposed Kraus factors times the original factors must equal the identity on the input space, exactly the trace preservation hypothesis.",
+      "nonvacuity": "The one element family containing the identity matrix supplies a channel in the quantified domain and preserves both designated probes.",
+      "quantifiers": "The sufficiency claim ranges over each natural Kraus count and every real family of that size, conditional on trace preservation.",
+      "scope_and_credit": "The real channel definition follows the paper. The dimension restriction and test of those channels are part of Trureturing's square qutrit calibration result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both spectral exponents are positive, so the supports are preserved for singular states. The same conclusion holds at beta equal to one.",
+      "clause": "pure-maximizers",
+      "conclusion": "For a rank one state the state and conjugate state supports are the lines of the vector and its conjugate. Their orthogonality is equivalent to vanishing of the bilinear self-pairing.",
+      "definitions": "The first equality is squared Hermitian norm one. The second is the non-Hermitian bilinear self-pairing, with no conjugation in the sum.",
+      "dependencies": "The paper's second equation supplies the divergence. The note's opening gives the orthogonality criterion and describes the real orthonormal pair representing a pure maximizer.",
+      "hypotheses": "The paper and the note assume alpha strictly between zero and one and beta positive and at most one. Those conditions make the divergence maximal exactly at zero trace overlap.",
+      "nonvacuity": "The norm condition excludes the zero vector. The explicitly listed two vectors each satisfy the norm and isotropy equations.",
+      "quantifiers": "Every probe is represented by a unit complex vector in three dimensions. Unit representatives differing by global phase satisfy the same isotropy criterion.",
+      "scope_and_credit": "The note uses the paper's measure to define the set of test states for its independent square qutrit calibration question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equivalence applies to mixed outputs and to zero Kraus images. It also applies to redundant finite families because the image span is the support.",
+      "clause": "bilinear-freezing",
+      "conclusion": "The output is maximal precisely when its support is orthogonal to the conjugate support. Orthogonality of both spans is equivalent to all the individual bilinear tests.",
+      "definitions": "Each Kraus image is obtained by extending a real matrix to the complex coordinates. The sum in the definition is its bilinear product with the other image.",
+      "dependencies": "The note's Kraus characterization identifies the spans. The positivity of the spectral exponents and the trace overlap criterion connect this check to the paper's measure.",
+      "hypotheses": "The input is a unit pure maximizer when this predicate is used in the target, and the real family satisfies the channel normalization.",
+      "nonvacuity": "The real identity Kraus operator reduces the bilinear output test to the same self-pairing that a pure probe satisfies before the channel.",
+      "quantifiers": "The equations are required for every ordered pair of indices, including a matrix paired with itself and distinct Kraus indices.",
+      "scope_and_credit": "This is the definition of freezing for this calibration problem, covering arbitrary finite real Kraus presentations of the same channel.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The shared first and second coordinates and the opposite third coordinates characterize two distinct pure states even after identifying vectors by global phase.",
+      "clause": "explicit-probes",
+      "conclusion": "The first two conjuncts declare both vectors to be normalized isotropic probes. They are the same vectors used in the sufficiency hypotheses.",
+      "definitions": "The coordinates are imaginary one half in the first place, inverse square root of two in the second, and signed imaginary one half in the third, as in the Lean definition.",
+      "dependencies": "The coordinate formula appears in line forty one of the fixed note and in the exact square qutrit subsection of formalization request number 1986.",
+      "hypotheses": "The three basis vectors are the fixed coordinate basis, and the sign parameter is instantiated at positive one and negative one.",
+      "nonvacuity": "Each vector has squared norm one from the contributions one quarter, one half and one quarter. The bilinear squares sum to zero.",
+      "quantifiers": "The two probes are fixed in the reference basis before choosing any channel. Each displayed sign gives its own probe and its own validity obligation.",
+      "scope_and_credit": "The explicit pair belongs to the Trureturing square qutrit result and uses the real reference basis of the conjugate measure.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The number of Kraus operators can be one or larger. A change to a minimal real representation in the written proof preserves the channel and the support test.",
+      "clause": "two-probe-sufficiency",
+      "conclusion": "Under these hypotheses every pure maximizer freezes. The designated pair establishes an upper bound of two, with the exact minimum supplied by the separate lower bound.",
+      "definitions": "Preserving the maximum means vanishing of all bilinear output overlaps, so the two premise tests and the universally quantified conclusion use the same predicate.",
+      "dependencies": "The square qutrit subsection uses its determinant square identity and the resulting Kraus condition. The prior Kraus characterization identifies this condition with universal freezing.",
+      "hypotheses": "Trace preservation is required, and the same channel must freeze each of the two explicit probes for the implication to apply.",
+      "nonvacuity": "The two explicit witnesses are valid probes and the identity channel passes both tests, so the implication has admissible instances.",
+      "quantifiers": "After fixing both probes the statement quantifies over every finite real Kraus family and then every normalized isotropic input vector in the conclusion.",
+      "scope_and_credit": "Trureturing's square qutrit result gives this upper bound at equal input and output dimension three. The larger output threshold belongs to a separate question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension three is odd, so a relative matrix between two orthogonal Kraus directions cannot be both skew symmetric and invertible. A one direction representation gives a single orthogonal factor.",
+      "clause": "orthogonal-rigidity",
+      "conclusion": "The full Kraus sum equals conjugation by the orthogonal witness on the entire matrix algebra. This matches the channel equality in the square qutrit proof.",
+      "definitions": "The real three by three matrix has transpose times itself equal to the identity. In these square dimensions this makes it orthogonal.",
+      "dependencies": "The real Kraus Gram normalization and the odd dimension argument are given in the fixed note's Kraus and square qutrit subsections.",
+      "hypotheses": "The rigidity conclusion is the second conjunct under the same trace preservation and two freezing hypotheses as the universal preservation claim.",
+      "nonvacuity": "The identity channel witnesses the existence of a channel meeting the hypotheses and admitting exactly the stipulated form of action.",
+      "quantifiers": "For every channel satisfying both tests there is a single real matrix witnessing the conjugation formula for all complex matrix inputs.",
+      "scope_and_credit": "The stronger channel conclusion is stated by Trureturing for this explicit pair of maximal probes. The paper's qubit and block state rigidity claims have their own hypotheses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The real plane is two dimensional and has a perpendicular line in dimension three. The same failure witness also defeats the empty family of tests.",
+      "clause": "one-probe-lower-bound",
+      "conclusion": "The channel freezes the given probe and fails to freeze another pure maximizer, proving that no single probe can certify the universal property.",
+      "definitions": "The two Kraus matrices in the existence statement are the real plane projection associated with the probe and the projection onto its perpendicular line.",
+      "dependencies": "The note's final square qutrit paragraph and the last paragraph of the formalization request supply this pinching construction with its witness.",
+      "hypotheses": "Only purity, normalization and maximal imaginarity are required of the given probe. The two unit real directions come from its real and imaginary parts.",
+      "nonvacuity": "The projection onto the plane leaves the tested pure state in place. The other probe spans both subspaces and loses its imaginary off diagonal coherence under the channel.",
+      "quantifiers": "Each single probe is chosen first. There then exist a real channel depending on that probe and a second pure maximizer for which its output is not maximal.",
+      "scope_and_credit": "The lower bound is the separate one probe requirement in Trureturing's square qutrit question, paired with the explicit upper bound to give the minimum.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "360df685617a89fd4beefb3f769f59a267ca9cf138a76a686e12765ba3dd9a3a",
+  "repository": "lean4human/L4H-20261211-182702-A16C-TwoProbeCalibrationForSquareQutritChannels",
+  "reviewer_operation": "site-review-2J7ZghCW_XXisYY-j-EdwWGeH6wIrrduPI00WefdnBQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement contains the two explicit pure maximizers, the implication from their joint freezing to every pure maximizer and to real orthogonal conjugation, and the counterexample required for every single probe. The first two conjuncts certify the witnesses, the universally quantified clause gives the upper bound and rigidity, and the final clause excludes one probe and also excludes the empty test. The three underlying definitions cover the real trace preserving Kraus family, the unit pure maximizer and the exact bilinear output criterion. The admissible parameter interval enters through that parameter independent equivalence.",
+  "source_digest": "8bc1fa11302ca905fa33339514e3ce78c9fb92afb273ec8fff3f1d5e4caf22b1",
+  "target_id": "proposition"
+}
