@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A real channel has a finite family of real $3\\times3$ Kraus matrices $K_a$ with $\\sum_a K_a^{\\mathsf T}K_a=I_3$ and acts by $\\Phi(X)=\\sum_a K_a X K_a^{\\mathsf T}$.",
+      "id": "real-channel",
+      "lean_fragment": "def QutritCalibration.TracePreserving {r : ℕ}\n    (K : Fin r → QutritCalibration.RealMatrix) : Prop :=\n  (∑ a : Fin r, (K a).transpose * K a) = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a pure state this is equivalent to $\\psi^{\\mathsf T}\\psi=0$.",
+      "id": "pure-maximizers",
+      "lean_fragment": "def QutritCalibration.IsProbe (ψ : QutritCalibration.Vector) : Prop :=\n  (∑ j : Fin 3, star (ψ j) * ψ j) = 1 ∧\n  (∑ j : Fin 3, ψ j * ψ j) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A probe freezes when $\\Phi(\\rho_\\psi)$ still attains that maximum, equivalently when $(K_a\\psi)^{\\mathsf T}(K_b\\psi)=0$ for every pair of Kraus indices.",
+      "id": "bilinear-freezing",
+      "lean_fragment": "def QutritCalibration.Freezes {r : ℕ} (K : Fin r → QutritCalibration.RealMatrix)\n    (ψ : QutritCalibration.Vector) : Prop :=\n  ∀ a b : Fin r,\n    (∑ j : Fin 3,\n      QutritCalibration.krausVector (K a) ψ j *\n      QutritCalibration.krausVector (K b) ψ j) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the reference basis $e_1,e_2,e_3$, the following pair suffices.\n$$v_\\pm=\\frac{e_1\\pm e_3}{\\sqrt{2}},\\qquad\n\\psi_\\pm=\\frac{e_2+i v_\\pm}{\\sqrt{2}}.$$",
+      "id": "explicit-probes",
+      "lean_fragment": "IsProbe (probe 1) ∧ IsProbe (probe (-1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a real qutrit-to-qutrit channel, the least number of fixed maximally imaginary pure probes whose freezing guarantees freezing on every maximally imaginary pure input is two.",
+      "id": "two-probe-sufficiency",
+      "lean_fragment": "(∀ (r : ℕ) (K : Fin r → QutritCalibration.RealMatrix),\n    TracePreserving K → Freezes K (probe 1) → Freezes K (probe (-1)) →\n    (∀ ψ : QutritCalibration.Vector, IsProbe ψ → Freezes K ψ) ∧\n      IsOrthogonalConjugation K)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every real channel that freezes both of these probes is conjugation by a real orthogonal matrix.",
+      "id": "orthogonal-rigidity",
+      "lean_fragment": "∃ U : QutritCalibration.RealMatrix, U.transpose * U = 1 ∧\n    ∀ X : QutritCalibration.ComplexMatrix,\n      (∑ a : Fin r, QutritCalibration.conjugateBy (K a) X) =\n        QutritCalibration.conjugateBy U X",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every single maximally imaginary pure probe, there is a real qutrit-to-qutrit channel that freezes it and loses the maximum on another maximally imaginary pure input.",
+      "id": "one-probe-lower-bound",
+      "lean_fragment": "(∀ ψ : QutritCalibration.Vector, IsProbe ψ →\n    ∃ K : Fin 2 → QutritCalibration.RealMatrix, TracePreserving K ∧ Freezes K ψ ∧\n      ∃ χ : QutritCalibration.Vector, IsProbe χ ∧ ¬ Freezes K χ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-d6a9aac0ececbd37005b1d3b7f058067a00bbca7",
+  "reading": {
+    "en": {
+      "contribution": "The target checks that two specific pure probes attain the maximum and that freezing both forces real orthogonal conjugation and preserves every pure maximizer. For each single probe it asks for a real channel with two Kraus matrices that preserves that probe and loses the maximum on another.",
+      "credit": "The introducing Trureturing note records the finite calibration question and the proof for square qutrit channels under the recorded author lexa-ms. Trureturing formalization request number 1986 records the exact square qutrit problem and its written solution. Qingchen Tong, Yijie Zheng, Chuanfa Wu and Zhaoqi Wu supply the conjugate measure and the qubit and X state freezing context.",
+      "motivation": "A real channel can preserve the largest value of conjugate imaginarity on a chosen qutrit state while losing it on other pure states. The calibration question asks how many probes must be chosen in advance to certify preservation on every pure maximizer.",
+      "statement": "Fix $0<\\alpha<1$ and $0<\\beta\\le 1$. For a real qutrit-to-qutrit channel, the least number of fixed maximally imaginary pure probes whose freezing guarantees freezing on every maximally imaginary pure input is two. In the reference basis $e_1,e_2,e_3$, the following pair suffices.\n$$v_\\pm=\\frac{e_1\\pm e_3}{\\sqrt{2}},\\qquad\n\\psi_\\pm=\\frac{e_2+i v_\\pm}{\\sqrt{2}}.$$\nEvery real channel that freezes both of these probes is conjugation by a real orthogonal matrix. For every single maximally imaginary pure probe, there is a real qutrit-to-qutrit channel that freezes it and loses the maximum on another maximally imaginary pure input.",
+      "title": "Two probes for maximal imaginarity freezing in square qutrit channels"
+    },
+    "zh": {
+      "contribution": "目标要求两个指定探针均为最大虚性纯态，并断言任何冻结二者的实信道都冻结所有纯最大态且由实正交矩阵共轭给出。对任意单探针，目标要求给出一个由两个实 Kraus 矩阵定义的信道，冻结该探针而使另一纯最大态失去最大值。",
+      "credit": "引入 Trureturing 备忘录的提交记载作者为 lexa-ms，载有有限校准问题和方形三能级情形的证明。Trureturing 形式化请求第 1986 号另列方形三能级精确校准并给出书面解答。Qingchen Tong、Yijie Zheng、Chuanfa Wu 和 Zhaoqi Wu 的论文提供共轭虚性量及二能级态和 X 态的冻结背景。",
+      "motivation": "实三能级信道可以保留某个纯态的最大共轭虚性，同时使其他纯态失去最大值。有限校准问题问，预先选定多少个最大虚性纯态探针，才能由它们的冻结推出所有纯最大态的冻结。",
+      "statement": "固定 $0<\\alpha<1$ 与 $0<\\beta\\le 1$。对从三能级系统到同维系统的任意实量子信道，预先选定一族最大虚性纯态探针。若这族探针的冻结足以保证所有最大虚性纯态都冻结，则探针至少需要两个。在参考基 $e_1,e_2,e_3$ 下，以下一对探针即可判定。\n$$v_\\pm=\\frac{e_1\\pm e_3}{\\sqrt{2}},\\qquad\n\\psi_\\pm=\\frac{e_2+i v_\\pm}{\\sqrt{2}}.$$\n任何冻结这两个探针的实信道都由一个实正交矩阵给出共轭作用。对任意单个最大虚性纯态探针，都存在一个冻结该探针却使另一最大虚性纯态失去最大值的方形实三能级信道。",
+      "title": "方形三能级信道的最大虚性冻结双探针判定"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-182702-A16C-TwoProbeCalibrationForSquareQutritChannels",
+  "review_scope": {
+    "boundary_cases": "The support interpretation includes singular states and mixed outputs, as well as beta equal to one. Identity normalization excludes an empty Kraus family. A witness against any single probe also defeats empty testing, so sufficiency of the specified pair gives the exact minimum.",
+    "correspondence": {
+      "conclusion": "Both specified inputs are pure maximizers. Freezing them forces freezing of each pure maximizer and real orthogonal conjugation on the whole complex matrix algebra. Every single pure maximizer has a two operator counterexample channel and a pure maximizer whose output fails the test.",
+      "correspondence": "Positive spectral powers preserve support and the nonnegative overlap trace vanishes exactly for orthogonal supports. The output support is the span of the Kraus images. Orthogonality to its conjugate span gives the target's bilinear equations for all ordered Kraus pairs, independent of the admissible parameter choice.",
+      "definitions": "The conjugate measure uses entrywise conjugation in the real reference basis and the spectral powers in the paper's second equation. The target expresses maximizers by support orthogonality, normalized isotropic vectors and bilinear Kraus overlaps.",
+      "hypotheses": "The two parameter ranges include the upper endpoint for beta and exclude the endpoints for alpha and zero for beta. The channel is a finite real Kraus family with identity normalization on three dimensional input and output. The sufficiency implication assumes that both fixed inputs freeze.",
+      "reviewer": "site-review-2J7ZghCW_XXisYY-j-EdwWGeH6wIrrduPI00WefdnBQ",
+      "scope": "The target is the separately stated square qutrit calibration problem in the Trureturing request and note. The larger output formula, the general Kraus classification and the correction of the paper's X state claims have distinct scopes.",
+      "source_statement": "The opening of the introducing note asks for the least number of pure maximizers that certify preservation. Its square qutrit subsection and the exact subsection of formalization request number 1986 specify the two probes, the orthogonal conclusion, and failure of every single probe."
+    },
+    "dependencies": "The paper supplies the measure and the real channel convention. The note and request supply the support criterion and the written calibration result. The target uses finite sums and elementary matrix and complex number operations from Mathlib.",
+    "domains": "The input vectors have three complex coordinates. The Kraus factors are real three by three matrices. The sufficiency assertion ranges over all finite indexed families and the lower bound uses two Kraus operators. The orthogonal conclusion holds for every complex three by three matrix.",
+    "nonvacuity": "The two vectors are distinct normalized isotropic probes. The identity channel freezes both. The single probe counterexample uses the two complementary real projections onto the real plane of the probe and its perpendicular line.",
+    "preparer": "site-publication-d6a9aac0ececbd37005b1d3b7f058067a00bbca7",
+    "reviewer": "site-review-2J7ZghCW_XXisYY-j-EdwWGeH6wIrrduPI00WefdnBQ",
+    "source_sha256": "8bc1fa11302ca905fa33339514e3ce78c9fb92afb273ec8fff3f1d5e4caf22b1",
+    "target_digest": "679ff1080649090bf42e2c5a65a282bc4196e5dde69523858f514389a23929aa"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "lexa-ms (Trureturing)"
+    ],
+    "locator": "Trureturing finite-calibration note, opening question on line sixteen and subsection Two probes for square qutrit channels on lines thirty-nine through forty-seven. Formalization request 1986, subsection Exact two-probe calibration for real qutrit-to-qutrit channels.",
+    "path": "README.md",
+    "prior_credit": "Trureturing contributor lexa-ms authored the first fixed repository note that records the finite-calibration question and the square-qutrit proof. The fixed issue body records the team's written proof. Tong, Zheng, Wu and Wu supply the conjugate-divergence definition and the qubit and X-state freezing background.",
+    "revision": "d6a9aac0ececbd37005b1d3b7f058067a00bbca7",
+    "sha256": "8bc1fa11302ca905fa33339514e3ce78c9fb92afb273ec8fff3f1d5e4caf22b1"
+  },
+  "source_digest": "8bc1fa11302ca905fa33339514e3ce78c9fb92afb273ec8fff3f1d5e4caf22b1",
+  "sources": {
+    "README.md": {
+      "sha256": "8bc1fa11302ca905fa33339514e3ce78c9fb92afb273ec8fff3f1d5e4caf22b1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nabbrev QutritCalibration.Vector := Fin 3 → ℂ\nabbrev QutritCalibration.RealMatrix := Matrix (Fin 3) (Fin 3) ℝ\nabbrev QutritCalibration.ComplexMatrix := Matrix (Fin 3) (Fin 3) ℂ\n\ndef QutritCalibration.IsProbe (ψ : QutritCalibration.Vector) : Prop :=\n  (∑ j : Fin 3, star (ψ j) * ψ j) = 1 ∧\n  (∑ j : Fin 3, ψ j * ψ j) = 0\n\nnoncomputable def QutritCalibration.probe (sign : ℝ) : QutritCalibration.Vector :=\n  fun j =>\n    if j = 0 then Complex.I / 2\n    else if j = 1 then 1 / Complex.ofReal (Real.sqrt 2)\n    else Complex.ofReal sign * Complex.I / 2\n\ndef QutritCalibration.TracePreserving {r : ℕ}\n    (K : Fin r → QutritCalibration.RealMatrix) : Prop :=\n  (∑ a : Fin r, (K a).transpose * K a) = 1\n\nnoncomputable def QutritCalibration.krausVector (A : QutritCalibration.RealMatrix)\n    (ψ : QutritCalibration.Vector) : QutritCalibration.Vector :=\n  fun j => ∑ k : Fin 3, Complex.ofReal (A j k) * ψ k\n\n/-- Vanishing of all bilinear Kraus overlaps expresses orthogonality to the conjugate support. -/\ndef QutritCalibration.Freezes {r : ℕ} (K : Fin r → QutritCalibration.RealMatrix)\n    (ψ : QutritCalibration.Vector) : Prop :=\n  ∀ a b : Fin r,\n    (∑ j : Fin 3,\n      QutritCalibration.krausVector (K a) ψ j *\n      QutritCalibration.krausVector (K b) ψ j) = 0\n\nnoncomputable def QutritCalibration.conjugateBy (A : QutritCalibration.RealMatrix)\n    (X : QutritCalibration.ComplexMatrix) : QutritCalibration.ComplexMatrix :=\n  (A.map Complex.ofReal) * X * (A.transpose.map Complex.ofReal)\n\ndef QutritCalibration.IsOrthogonalConjugation {r : ℕ}\n    (K : Fin r → QutritCalibration.RealMatrix) : Prop :=\n  ∃ U : QutritCalibration.RealMatrix, U.transpose * U = 1 ∧\n    ∀ X : QutritCalibration.ComplexMatrix,\n      (∑ a : Fin r, QutritCalibration.conjugateBy (K a) X) =\n        QutritCalibration.conjugateBy U X\n\nopen QutritCalibration in\ndef wishpool_target_prop : Prop :=\n  IsProbe (probe 1) ∧ IsProbe (probe (-1)) ∧\n  (∀ (r : ℕ) (K : Fin r → QutritCalibration.RealMatrix),\n    TracePreserving K → Freezes K (probe 1) → Freezes K (probe (-1)) →\n    (∀ ψ : QutritCalibration.Vector, IsProbe ψ → Freezes K ψ) ∧\n      IsOrthogonalConjugation K) ∧\n  (∀ ψ : QutritCalibration.Vector, IsProbe ψ →\n    ∃ K : Fin 2 → QutritCalibration.RealMatrix, TracePreserving K ∧ Freezes K ψ ∧\n      ∃ χ : QutritCalibration.Vector, IsProbe χ ∧ ¬ Freezes K χ)\n",
+    "state": "preparing",
+    "target_digest": "679ff1080649090bf42e2c5a65a282bc4196e5dde69523858f514389a23929aa"
+  },
+  "target_id": "proposition"
+}
